@@ -1,0 +1,24 @@
+# Logs
+*.log
+
+# Reportes generados
+reports/
+
+# Archivos temporales
+*.tmp
+*.cache
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Python (por si migras después)
+__pycache__/
+*.pyc
+
+# Entornos virtuales
+venv/
+.env
+
+# Archivos de configuración sensibles
+.env.local
