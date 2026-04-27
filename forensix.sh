@@ -52,11 +52,18 @@ install_pkgs() {
 }
 
 verify() {
-    for t in "$@"; do
-        command -v "$t" &>/dev/null && \
-        echo -e "${GREEN}✔ $t${NC}" || \
-        echo -e "${RED}✖ $t${NC}"
+    echo -e "\n[INFO] Verificando herramientas instaladas...\n"
+
+    for tool in "$@"; do
+        if command -v "$tool" &>/dev/null; then
+            path=$(command -v "$tool")
+            echo -e "\033[0;32m✔ $tool\033[0m -> $path"
+        else
+            echo -e "\033[0;31m✖ $tool NO instalado\033[0m"
+        fi
     done
+
+    echo ""
 }
 
 # ===== MÓDULOS =====
@@ -77,8 +84,8 @@ install_network() {
 }
 
 install_disk() {
-    install_pkgs autopsy sleuthkit testdisk photorec scalpel
-    verify autopsy testdisk
+    install_pkgs autopsy sleuthkit testdisk scalpel
+    verify autopsy testdisk photorec scalpel
 }
 
 install_system() {
